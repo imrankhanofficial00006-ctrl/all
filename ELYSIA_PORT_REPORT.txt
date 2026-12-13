@@ -1,0 +1,176 @@
+ELYSIA ASSISTANT V5 → ABDUL MD  (port report)
+
+Added: 811 features (Elysia code is vendored in lib/elysia/, bridge = lib/adapter/e10.js, one stub per command in plugins/<category>/ely-*.js)
+Skipped (Indonesia-specific): 98
+Skipped (needs Elysia core: jadibot/plugin-store): 4
+Already in Abdul MD: skipped automatically.
+
+Notes:
+- Elysia data is stored in database/elysia/ (persisted by DATA_DIR link like the rest of database/).
+- If an alias already exists in Abdul MD, the Abdul MD command wins (ported plugins load last, rank 11).
+- Optional packages (only for a few commands, loaded lazily): puppeteer, node-html-to-image, @gradio/client, @roamhq/wrtc.
+
+===== ADDED =====
+[tools] (150)
+addspaces [addspace], aiositehd [aushd, hdaiosite], arrowpoints [arrow], asciiart [asciiname], asciisum [sumascii], bagikelompok, balikkata [reverseword], balikteks, bersih-spasi [trimspaces], binarydecode [frombinary], binaryencode [tobinary], bulletpoints [bullet], capitalizewords [kapital], capitalratio [ratiokap], cariloker, cek-leap-year [kabisat, leap], cekgenap [genapganjil, genap], cekhosting [hosting], cekkabisat, cekmail [mail], cekmeta [exif, mediainfo], cekoperator [operator], cekpalindrom [palindrom], cekpixel [pixel], cekresispx [resispx], cekvideo [video], cekxl [checkxl, xlcheck, xlcek], charfreq [frekchar], checkpoints [checklist], coinflip2, countconsonant [hitungkonsonan], countemoji [emojicount], countlines [hitungbaris, linecount], countunique [unik], countvowel [hitungvokal], dashtospace [d2s], dedupe, dice20, doubleword [doubl], fancyunderline [underline], findreplace [ganti], fontbold, fontbolditalic, fontbubble, fontdouble, fontfraktur, fontitalic, fontmono, fontsans, fontscript, fontwide, formatteks [caseconv], gethtml [html, sourcehtml, getcode], getlinkbio [lb, linkbio], getlinktree [lt, linktree], getlynkid [lynk, lynkid], hashmd5 [md5], hexdecode [fromhex], hexencode [tohex], hitung-faktorial [faktorial], hitung-gaji [gajiperjam], hitungair, hitungangka [angkacount], hitungbmi, hitunghuruf-konsonan [konsonan, consonant], hitunghuruf-vokal [vokal, vowel], hitungjadian [anniv], italictext [italict], ke-bawah [lowercase], ke-kapital [uppercase, kapital], kodepos, konversiberat, konversidata, konversikecepatan, konversipanjang, konversisuhu [suhu], koversi-celcius [celfar, tofahrenheit], koversi-kg [kgtopound], koversi-meter [mtoft], leetdecode [leetd], leetspeak [leet], longestword [kukata], lowercase, masktext, mergepdf [gabungpdf], mirrorword, mocktext, monotext [mono], morsedecode [frommorse], morseencode [tomorse], nikparser [nik, ceknik], numberlines, onlyletter [hurufin], onlynumber [angkain], palette [warnadominan, colorpalette], phisingataubukan [cekphising, checkphishing, webphishing], piglatin [pig], presetam [findpreset, amfinder, presettiktok, cariam], quoteformat [quotefmt], removeconsonant [hapuskonsonan], removeduplicate [dupremove], removeemoji [stripenemoji], removeemojifull [stripemoji2], removehtml [striphtml], removenumbers [hapusangka], removepunct [hapustanda], removespaces [hapusspasi], removevowel [hapusvokal], repeattext, reversetext [rev, balikteks], richaudio [audiorich, podcastmsg], scraper [autoscrape, buatscraper], scraper2 [autoscraper2], seedvr [hdin, seedvr2, upscale2], sensor [blurimg, pixelate], sentencecase [kalimat], shortestword [pkkata], shufflelines, smallcaps, spacemonster [spacebig], spacetodash [s2d], spacetounderscore [s2u], splitpdf [pisahpdf, potongpdf], squish [rapikan], sreact [stickerreact, anotasi, sannot], storyedit [storyedit2, stedit], strikethrough [strike], stripmeta [hapusmeta, cleanexif], strrepeat [repeatstr], tekslebay [mocktext], tempmailv2 [tmp2, tempv2], timestamp2date [ts2date], trim [potong, cutmedia], trimlines [trimbaris], trimtext [trim], tv1, uhdvid [uhdvideo, reminiv2, v2hd], underscoretospace [u2s], uppercase, uppercasefirst [firstup], vaporwave [vapor], waping, winkimgv2 [winkimage, hdimage, enhancemap, winkv2], wordfreq [frekuensi], wordreverse [balikkata], wordwrap [wrap], xavrels [xav, xtools], xtools [xavrelstools, xavrelstool], zalgo [glitch], zipfile [zip, cekzip]
+
+[cek] (107)
+cekalay [alay], cekbahagia [bahagia], cekbaik [baik], cekbaper [baper], cekbau [bau], cekbego, cekberat [berat, weight], cekbersyukur [bersyukur], cekbijak [bijak], cekbodoh, cekbucin [bucin], cekcantik [cantik], cekcerdas [cerdas], cekcerewet [cerewet], cekcreative [creative, kreatif], cekcupu, cekcurang [curang], cekdermawan [dermawan], cekfemboy [femboy], cekgabut [gabut], cekgalak [galak], cekgamer [gamer], cekganteng [ganteng], cekgay, cekgenit [genit], cekgila [gila], cekhoki [hoki], cekhumoris [humoris], cekimut [imut], cekintrovert [introvert], cekiq [iq], cekjago [jago], cekjahat [jahat], cekjelek, cekjenius [jenius], cekjodoh [jodoh, match], cekjomblo [jomblo], cekjulid [julid], cekkacung [kacung], cekkarismatik [karismatik], cekkarma [karma], cekkece [kece, cool], cekkejam [kejam], cekkepo [kepo], cekkeren, cekkocak [kocak], cekkontol [kontol], cekkpopers [kpopers, kpop], cekkuat [kuat], ceklapar [lapar, hungry], ceklebay [lebay], ceklemot [lemot], ceklesbi [lesbi], ceklicik [licik], ceklucu [lucu], cekmalas [malas], cekmemek [memek], cekmesum [mesum], cekmiskin, cekmunafik [munafik], ceknakal [nakal], cekngantuk [ngantuk, sleepy], cekngeselin [ngeselin], ceknoob, ceknyebelin [nyebelin], cekotaku [otaku], cekoverpower [overpower, op], cekpelit [pelit], cekpelupa [pelupa], cekpemalas [pemalas], cekpemarah [pemarah], cekpemberani [pemberani], cekpenakut [penakut], cekpendendam [pendendam], cekpintar [pintar], cekpinter, cekplayboy [playboy], cekprocastinator [procrastinator, nunda], cekpsikopat [psikopat, psycho], cekrajin [rajin], cekrakus [rakus], cekramah [ramah], cekromantis, ceksabar [sabar], ceksadgirl [sadgirl], ceksadis [sadis], ceksange, cekserakah [serakah], ceksetia [setia], ceksexy [sexy, hot], ceksholeh [sholeh], ceksholehah [sholehah], ceksial [sial, apes], ceksigma [sigma], ceksirik [sirik], ceksisaumur [sisaumur], ceksocmed [sosmed, medsos], ceksombong [sombong], ceksopan [sopan], ceksultan [sultan], cektampan [tampan], cektegas [tegas], cektinggi [tinggi, tall], cektolol, cektsundere [tsundere], cektulus [tulus], cekyandere [yandere]
+
+[rpg] (94)
+akuntt, akunyt, atm, bacarune, bagiuang [bagikoin], bangundesa, bank-utama [rpgbank, bankrpg], berburu [buru], berburunaga, berdagang [dagang], berladang, bet-utama [betutama, rpgbet], buatkue, bukaquest, buy-utama [buyutama, rpgbuy], cariharta, claim, cook-utama [cookutama, rpgcook], craft-utama [craftutama, rpgcraft], dagangrempah, deposit-utama [depositutama, rpgdeposit], ekspedisigurun, endorse [fyp, verified], eventshop [eventbuy], gajian, galifosil, grab, guild-utama [guildutama, rpgguild], hackterminal, hero, hunt-utama [huntutama, rpghunt], jagamalam, jahitjubah, jelajahangkasa, jelajahhutan, jualan, judibola [jb, taruhanbola], kandang, kawalcaravan, latihanpedang, latihpet, lbmingguan, leaderboard [lb], lukiskanvas, mainkecapi, maling, mancing [pancing, memancing], market-utama [pasar, mjual, mbeli, mtarik, mku], masakramen, meditasichi, merampok [rampok2], merchant, mine, mining [tambang, nambang], mulung [pemulung], nambalban, nebang [tebang], ngamen, ngocok, ngojek, nguli [kuli, kerja-kuli], npc, nyapu, pahatpatung, pancinglaut, panenbuah, panggilarwah, panjattebing, patrolikota, pelabuhan, petadunia [peta, belikota, jelajah, jualkota, pasarkota, pergi], quest-utama [questutama, rpgquest], racikteh, raiddungeon, ramualkimi, rank-utama [rankutama, rpgrank], repairkapal, rpgcooldown [cd, cekcd, rpgcd], sawer, seduhkopi, selamdasar, selidikkasus, sell-utama [sellutama, rpgsell], shop-utama [rpgshop, tokorpg], tambangpermata, tangkapmonster, tebangkayu, tempaarmor, turnamenarena, ujiansihir, upgrade-utama [upgradeutama, rpgupgrade], waifugacha, warnet [mainwarnet], warteg [makanwarteg]
+
+[quotes] (56)
+faktaangkasa, faktadunia, faktahewan, faktasains, faktasejarah, faktatubuh, faktaunikv3, qanime, qbijak, qcinta, qcoding, qfilsafat, qgalau, qhidup, qhujan, qislami, qkopi, qlucu, qmalam, qmotivasi, qpagi, qremaja, qsabar, qsahabat, qsenja, qsukses, qsyukur, quotebisnis, quotecinta, quotecoding, quotecrypto, quotefilosofi, quotegalau, quotegamer, quotehujan, quotekeluarga, quotekopi, quotelucu, quotemalam, quotepagi, quotepersahabatan, quotesaham, quotesenja, quotesindiran, quotestoik, quotesukses, tipscoding, tipscontent, tipsdesain, tipsfokus, tipsjualan, tipskarier, tipsnabung, tipsproduktif, tipspublicspeaking, tipstidur
+
+[rich] (47)
+archeryrich [panahan, archery], billiardrich [billiard, poolrich], birdrich, bjrich, breakoutrich, catchrich [tangkapbintang], caturrich [caturbot], cemerich, chessrich [chessbot], colorrich [tebakwarna], damrich, destroyrich, dinorunrich, dinoxrich, flappyrich, fruitrich [fruitslice, ninjafruit], gamerich [gamepad, mariorich, gameboy, gbrich], gamesrich, gaplerich, geodashrich, isekairich, kniferich [knifehit, lemparpisau], mafiarich, mathrich [hitungcepat], mbimrich, memoryrich, minesrich, monopolirich, othellorich, pianorich [pianotiles, tilesrich], planerich, pokerrich, pongrich [pingpongrich], racerrich [balaprich, carracer], simonrich [simon], snakerich [ularkristal], spaceshootrich [galaxyshoot, spaceshooter], stackrich [towerstack, stackgame], suikarich [suika, fruitmerge], tetrisrich, ttcrich, typingrich, ulartanggarich, undercoverrich, unorich, whackrich [pukulslime], wordlerich
+
+[fun] (36)
+cekbucinv3, cekcantikv3, cekgabutv3, cekgantengv3, cekheroml, cekhokiv3, cekjodohv3, cekjomblov3, cekkarakter, cekkepribadianv3, cekmbti, cekmental, cekmood, ceknolep, cekpeka, cekpintarv3, cekproplayer, cekroleml, ceksabarv3, ceksetiav3, ceksquad, ceksultanv3, cektoxicv3, jodoh [match, shipcouple, ship], kapan [when], namaclan, namaguild, namapena, pilihacak, pujian, randommakanan, randomminuman, randomnegara, randomwarna, roasting, top5 [toplist]
+
+[maker] (36)
+animequotev3, certifmaker, crimsoncard, cybercard, devcard, ektp [ktp], emeraldcard, fakebankjago, fakecallios [fcallios, fakecalliphone], fakechios [fakechios2, fchios, fchios2, fakechannelios, fakechannelios2], fakegcios [fakegcios2, fgcios, fgcios2, fakegroupios, fakegroupios2], fakespotify [fspotify], fakestoryv3, firecard, galaxycard, gamerbadge, glitchcard, goldbadge, icecard, idcardmaker, katabgwindah [katawindah], ketagihan [memeketagihan, kokbisa], matrixcard, minimalcard, neonbanner, oceanbadge, pastelcard, rankbadge, retrocard, royalcard, sakuracard, statuscard, sunsetcard, vaporcard, wantedcard, ytbanner
+
+[anime] (28)
+ehentai, kusonime, loli, sfwbaka, sfwcry, sfwfacepalm, sfwhappy, sfwhusbando, sfwkitsune, sfwlaugh, sfwmegumin, sfwneko, sfwnod, sfwnope, sfwpout, sfwshinobu, sfwshoot, sfwshrug, sfwsleep, sfwsmile, sfwsmug, sfwstare, sfwthink, sfwthumbsup, sfwwaifu, sfwwave, sfwwink, sfwyawn
+
+[islami] (28)
+asmaulhusnav3, doabanguntidur, doabelajar, doacermin, doahujan, doakeluar, doakendaraan, doakesembuhan, doaketenangan, doamasukrumah, doaortu, doasafar, doatidur, nama10malaikat, nama25nabi, niatashar, niatdhuha, niatdzuhur, niatisya, niatmaghrib, niatpuasa, niatsubuh, niattahajud, niatwudhu, rukuniman, rukunislam, zakatfitrah, zakatmal
+
+[edukasi] (27)
+angkajepang, antonim, etikatanya, golongandarah, hurufjepang, hurufkorea, ibukotadunia, irregularverb, istilahekonomi, istilahit, kodenegara, kosakataen, kosakatajp, kosakatakr, majassastra, organtubuh, planetinfo, rumusfisika, rumuskimia, rumusluas, rumusmtk, rumusvolume, sinonim, tatasurya, tenses, unsurkimia, vitamininfo
+
+[audiofx] (25)
+fx_8daudio, fx_alien, fx_bassboost, fx_chipmunk, fx_deepvoice, fx_demon, fx_earrape, fx_echo, fx_fast, fx_flanger, fx_helium, fx_karaoke, fx_nightcore, fx_normalize, fx_phaser, fx_radio, fx_reverb, fx_reverse, fx_robot, fx_slow, fx_slowed, fx_telephone, fx_tremolo, fx_underwater, fx_vibrato
+
+[jpm] (25)
+autojpm [ajpm], autojpmtag, autoswgc, blacklistjpm [bljpm, jpmbl, jpmblacklist, listblacklistjpm], blautojpm [blacklistautojpm, autojpmbl, listblautojpm], jpm [broadcastgrup], jpmalbum [jpmab, jaseralbum], jpmbasic [jpmb, jaser2], jpmch [jpmchannel], jpmht, jpmpilih, jpmstatus, jpmtag, jpmupdate [updatejpm, broadcastupdate, shareupdate], setdelayautoswgc, setdelayjpm, setdelayjpmtag, setdelayswgc, stopautojpm, stopautojpmtag, stopautoswgc, stopjpm [stopjasher, stopjaser], stopjpmbasic [stopjpmb], stopswgc, swgcall
+
+[store] (22)
+buatantrian, buatbroadcast, buatcaptionjual, buatfaqstore, buatgaransi, buatinvoice [invoice], buatkatalog, buatperaturanstore, buatpromo, buatstruk [struk], buattesti, buatvoucher, ceksku [buatsku], closestore [tutuptoko], hitungfee, hitungomset, hitungreseller, hitungstok, konversilusin, liststore [listproduk, produk], openstore [bukatoko], proses [p]
+
+[kalkulator] (18)
+airharian, byteconv, cekprima, cm2inch, faktorial, fpb, hitungumur, inch2cm, kg2lbs, km2mil, kpk, lbs2kg, luaslingkaran, mil2km, pangkatv3, rata2, selisihtgl, untung
+
+[crypto] (15)
+btcprice, buycrypto [belicrypto], cryptochart, cryptoclaim, cryptomarket [cmarket, pasarcrypto], cryptomining, cryptonews, cryptoportfoliov3 [cwallet, walletcrypto], cryptostake, cryptotop, dogeprice, elysprice, ethprice, sellcrypto [jualcrypto], solprice
+
+[owner] (14)
+addpremall [addpremiumall, setpremall], autoreactbadge [autoreactstiker, arbadge], baca [read, markread], callmp3, clearcache [autoclearcache, delcache, cleandbcache], custompayment [setpayment, setpaytext], delpremall [delpremiumall, removepremall], endcall [tutuptelepon, stopcall], ganti-namadev [setnamadev, setnamedev, gantideveloper], ls [dir, listfile], owneroffline [autoreplypc, offlinemode, pcautoreply], setcooldown [setcoldown, setcd, cooldown, coldown], swgcall [swgcsemua, swgcbroadcast, swgcbc, groupstoryall], swgcv2all [statusgrupv2all]
+
+[roleplay] (13)
+bite [gigit], blush [malu], bonk [getok], cuddle [manja], dance [joget], hug [peluk], kiss [cium], pat [elus], poke [colek], rpact [rplist], rpmood [setmood], rpprofile [rpcard, rpstatus], slap [tampar]
+
+[devtools] (11)
+bindec, chmodcalc, hexrgb, hmac256, htmldec, htmlenc, httpcode, jsoncheck, jwtdecode, pinrandom, reverseword
+
+[menfess] (10)
+balas [balasmenfess, bm], banmenfess [unbanmenfess, listbanmenfess, statmenfess], blokmenfess, cekmenfess, lapormenfess [reportmenfess], menfessku [inboxmenfess, outboxmenfess], samaranmenfess [setsamaran], tarikmenfess [hapusmenfess], tolakmenfess, ungkapmenfess [reveal]
+
+[tebak] (8)
+asahotak [aotak], caklontong [clontong], family100 [f100], susunkata [skata], tebakemoji [temoji], tebakkalimat [tkalimat, peribahasa], tebakkimia [tkimia], tebaklirik [tlirik]
+
+[group] (7)
+antilinkadmin [aladmin, antilinkadm, linkadmin], cekabsen [listabsen, daftarabsen, lihathadir], hidetag2 [h2, ht2], htpremium [hidetagpremium, htprem], kirim, listwarn [warnings, cekwarn, warnlist], shindaratensei
+
+[premium] (6)
+ambulk [ambulkprem], amfind2 [caripreset], amfinder, amprem [batalkan], swhdv2 [swhd2], viuprem [viu]
+
+[vercel] (6)
+setvercel [vercelset, verceltoken], vdelete [verceldelete, vdel], vdeployments [vstatus, vercelstatus], vdomain [verceldomain], vinfo [vercelinfo, vercelme], vlist [vercellist, vprojects]
+
+[pushkontak] (4)
+pushkontak [puskontak], pushkontak2 [puskontak2, push2], setdelaypushkontak, stoppush [stoppushkontak, stoppus]
+
+[canvas] (3)
+auralys [posterlagu, auralysposter, musicposter], fakebankjago, timothy [katatimothy, timothyquote]
+
+[stalker] (3)
+mlbbstalk [mlstalk2], npmstalk [stalknpm, npminfo], ytstalk [stalkyt, youtubestalk]
+
+[user] (3)
+boostexp [meditasiexp, latihanlevel, trainexp], claimlevel [rewardlevel, hadiahlevel, petilevel], ranklist [daftarrank, tierlevel, listrank, infopangkat]
+
+[channel] (2)
+chptv, upstikeraudio [upchsaudio, upsaudio, upstickeraudio]
+
+[download] (2)
+autodl-run [autodlrun], playelysia [yp]
+
+[game] (2)
+stopgame [gamenyerah, endgame], tebakangka [guessnum, tangka]
+
+[audio] (1)
+apulsator
+
+[main] (1)
+ping2 [speed2, p2, latency2, sys2, status2]
+
+[sticker] (1)
+bratvidaudio [bvidaudio, bratvoice, brataudio]
+
+===== SKIPPED: INDONESIA-SPECIFIC =====
+[primbon] (25)
+angkahoki, artinama, cekaura, cekenergi_rp, cekkarmav3, elemenlahir, haribaik, hokiangka, kecocokan, nasibhari, neptuhari, pasaranjawa, primbonjodoh, primbonkarir, primbonrezeki, ramalanharian, ramalcinta, shiov3, sifatbulan, sifattgl, tafsirmimpi, warnaaura, wataklahir, wetonv3, zodiakv3
+
+[saham] (13)
+analisasaham, beritapasar, buysaham, cekbbca, cekbbri, cekgoto, ceknvda, cektlkm, dividen, portofoliov3 [portosaham], sahamchart, sellsaham, toptrader
+
+[fun] (10)
+akankah [akan, will], apakah [apa], bagaimana [gimana, how], berapa [howmuch, howmany], bucin [gombal, love, romantis], cekkhodam2, cekwibuv3, dimana [where, mana], haruskah [harus, should], mengapa [kenapa, why]
+
+[owner] (9)
+addsewa [sewaadd, tambahsewa], delsewa [sewadel, hapussewa, removesewa], listjadibot [jadibotlist, alljadibot], listjadibotaktif [jadibotaktif, activejadibots], listsewa [sewalist, daftarsewa], renewsewa [perpanjangsewa, extendsewa], sewabot, stopalljadibot [stopsemuajadibot, killalljadibots], stopdandeletejadibot [deletejadibot, removejadibot, hapusjadibot]
+
+[quotes] (8)
+gombalan, pantunagama, pantuncinta, pantunjenaka, pantunlucu, pantunnasihat, pantunperpisahan, pantunsemangat
+
+[edukasi] (6)
+ibukotaprov, pahlawannasional, peribahasaid, platnomor, sejarahri, singkatanid
+
+[search] (5)
+cekgempa, detik, gempa [bmkg, gempaterkini, infogempa], harini [briefing, hariini, ringkasan, setkota, setlahir, today], salat [jadwalsalat, jadwalsholat, kiblat, qibla, shalat, sholat, waktusalat]
+
+[main] (3)
+jadibot [jadibotqr, becomebot], sewa [hargasewa, listsewabot, buybot], stopjadibot [berhentijadibot, stopbot, unjadibot]
+
+[rpg] (3)
+bansos, bansos-utama [bansosutama, rpgbansos], resetbansos
+
+[tools] (3)
+cekplat [plat], indo, qrisgen [qris, generatorqris]
+
+[cek] (2)
+cekkhodam [khodam], cekwibu [weeb, wibu]
+
+[islami] (2)
+doamakan, doasesudahmakan
+
+[store] (2)
+hitungongkir, hitungppn [ppn]
+
+[tebak] (2)
+siapakahaku [siapaaku], tebaktebakan [ttebakan]
+
+[canvas] (1)
+fakedana [danafake]
+
+[group] (1)
+checksewa [ceksewa, sisasewa]
+
+[kalkulator] (1)
+pajakppn
+
+[maker] (1)
+fakedana [danafake]
+
+[case] (1)
+allcase [allplugin, caselist, clatency, cping, cspeed, lcase, listallcase, listallplugin, lplugin, pluginlist]
+
+===== SKIPPED: NEEDS ELYSIA CORE =====
+[owner] (3)
+capenergi [setenergi], capfree [capgratis, setfree], capprem [cappremium, setprem]
+
+[main] (1)
+benefitpremium [premiumbenefits, premiumfitur, benefitprem]
